@@ -59,6 +59,16 @@ def load_posts():
 
 
 
+
+def footer_links():
+    """Newsletter and sister-site links from config.json, so readers can follow by email."""
+    out = ""
+    if CFG.get("newsletter_url"):
+        out += f' · <a href="{html.escape(CFG["newsletter_url"])}">Get each stop by email</a>'
+    for l in CFG.get("more_links", []):
+        out += f' · <a href="{html.escape(l["url"])}">{html.escape(l["label"])}</a>'
+    return out
+
 def verify_meta():
     """Search-engine ownership tags from config.json (kept on every page, so a rebuild never drops them)."""
     out = ""
@@ -84,9 +94,14 @@ def page(title, body, description, canonical, og_type="website", extra_head=""):
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="{html.escape(CFG['title'])}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{abs_url('og.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Swagger Trail: change your walk, change your life.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{abs_url('og.png')}">
 {verify_meta()}{extra_head}<link rel="alternate" type="application/rss+xml" title="{html.escape(CFG['title'])}" href="{url('feed.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +118,7 @@ def page(title, body, description, canonical, og_type="website", extra_head=""):
 </main>
 <footer class="site">
   <p>{html.escape(CFG['footer'])}</p>
-  <p><a href="{url('feed.xml')}">RSS</a> · <a href="{html.escape(CFG['trail_map_url'])}">The trail map</a></p>
+  <p><a href="{url('feed.xml')}">RSS</a> · <a href="{html.escape(CFG['trail_map_url'])}">The trail map</a>{footer_links()}</p>
 </footer>
 </body>
 </html>
@@ -192,6 +207,8 @@ def build():
     OUT.mkdir(exist_ok=True)
     (OUT / ".nojekyll").write_text("")
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+    if (ROOT / "static" / "og.png").exists():
+        shutil.copy(ROOT / "static" / "og.png", OUT / "og.png")
 
     # Post pages
     for i, p in enumerate(posts):
@@ -240,6 +257,7 @@ def build():
 <p class="lede">{html.escape(CFG['lede'])}</p>
 {hero_latest}
 <p><a class="button" href="{html.escape(CFG['trail_map_url'])}">Open the head-to-toe trail map</a></p>
+{('<p class="latest">New stops twice a week. <a href="' + html.escape(CFG['newsletter_url']) + '">Get each one by email</a>.</p>') if CFG.get('newsletter_url') else ''}
 </section>
 {groups}"""
     (OUT / "index.html").write_text(

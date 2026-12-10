@@ -7,5 +7,12 @@
   "trail_map_url": "/swagger-trail/map/",
   "site_url": "https://thehospitalhippie-lab.github.io",
   "base_path": "/swagger-trail",
-  "google_site_verification": "mCTqJvvdQMb8x7XFNxvDt72ycLhvPc2hvvp4UtrBxPo"
+  "google_site_verification": "mCTqJvvdQMb8x7XFNxvDt72ycLhvPc2hvvp4UtrBxPo",
+  "newsletter_url": "https://swagger-trail.beehiiv.com/",
+  "more_links": [
+    {
+      "label": "Golden Soul Circus",
+      "url": "https://goldensoulcircus.org/"
+    }
+  ]
 }
