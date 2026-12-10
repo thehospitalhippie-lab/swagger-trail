@@ -58,6 +58,16 @@ def load_posts():
     return posts
 
 
+
+def verify_meta():
+    """Search-engine ownership tags from config.json (kept on every page, so a rebuild never drops them)."""
+    out = ""
+    if CFG.get("google_site_verification"):
+        out += f'<meta name="google-site-verification" content="{html.escape(CFG["google_site_verification"])}">\n'
+    if CFG.get("bing_site_verification"):
+        out += f'<meta name="msvalidate.01" content="{html.escape(CFG["bing_site_verification"])}">\n'
+    return out
+
 def page(title, body, description, canonical, og_type="website", extra_head=""):
     t = html.escape(title)
     d = html.escape(description)
@@ -77,7 +87,7 @@ def page(title, body, description, canonical, og_type="website", extra_head=""):
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
-{extra_head}<link rel="alternate" type="application/rss+xml" title="{html.escape(CFG['title'])}" href="{url('feed.xml')}">
+{verify_meta()}{extra_head}<link rel="alternate" type="application/rss+xml" title="{html.escape(CFG['title'])}" href="{url('feed.xml')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Work+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
