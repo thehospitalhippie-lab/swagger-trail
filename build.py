@@ -286,6 +286,8 @@ def build():
         sm += f"<url><loc>{loc}</loc>" + (f"<lastmod>{last}</lastmod>" if last else "") + "</url>"
     (OUT / "sitemap.xml").write_text(sm + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {abs_url('sitemap.xml')}\n", encoding="utf-8")
+    if CFG.get("indexnow_key"):  # IndexNow ownership file; tools/indexnow.py pings Bing after each deploy
+        (OUT / f"{CFG['indexnow_key']}.txt").write_text(CFG["indexnow_key"], encoding="utf-8")
     print(f"built {len(posts)} post(s) into docs/")
 
 
