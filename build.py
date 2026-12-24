@@ -61,10 +61,10 @@ def load_posts():
 
 
 def footer_links():
-    """Newsletter and sister-site links from config.json, so readers can follow by email."""
+    """Sign-up form (newsletter_url) and sister-site links from config.json."""
     out = ""
     if CFG.get("newsletter_url"):
-        out += f' · <a href="{html.escape(CFG["newsletter_url"])}">Get each stop by email</a>'
+        out += f' · <a href="{html.escape(CFG["newsletter_url"])}">Hear about new stops</a>'
     for l in CFG.get("more_links", []):
         out += f' · <a href="{html.escape(l["url"])}">{html.escape(l["label"])}</a>'
     return out
@@ -257,7 +257,7 @@ def build():
 <p class="lede">{html.escape(CFG['lede'])}</p>
 {hero_latest}
 <p><a class="button" href="{html.escape(CFG['trail_map_url'])}">Open the head-to-toe trail map</a></p>
-{('<p class="latest">New stops twice a week. <a href="' + html.escape(CFG['newsletter_url']) + '">Get each one by email</a>.</p>') if CFG.get('newsletter_url') else ''}
+{('<p class="latest">New stops twice a week. <a href="' + html.escape(CFG['newsletter_url']) + '">Hear about new stops</a>.</p>') if CFG.get('newsletter_url') else ''}
 </section>
 {groups}"""
     (OUT / "index.html").write_text(
