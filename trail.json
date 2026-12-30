@@ -1,5 +1,6 @@
 {
  "start": "2026-11-17",
+ "slots_behind": 1,
  "posts": [
   {
    "order": 1,
@@ -113,130 +114,136 @@
    "order": 19,
    "number": "3.5",
    "stop": "Stop 3 — Heart",
-   "title": "The Noble Eightfold Path, Three Truths, and the Habits That Vote for Life"
+   "title": "The Noble Eightfold Path and the Math of Joy"
   },
   {
    "order": 20,
+   "number": "3.6",
+   "stop": "Stop 3 — Heart",
+   "title": "Three Truths and the Habits That Vote for Life"
+  },
+  {
+   "order": 21,
    "number": "4.1",
    "stop": "Stop 4 — Arms",
    "title": "Am I Swinging for the Fences? Reaching Further Than Feels Safe"
   },
   {
-   "order": 21,
+   "order": 22,
    "number": "4.2",
    "stop": "Stop 4 — Arms",
    "title": "Laugh Without Smiling: Bullies, Nails in the Fence, and Stepping Up to Your Own Plate"
   },
   {
-   "order": 22,
+   "order": 23,
    "number": "4.3",
    "stop": "Stop 4 — Arms",
    "title": "Pat Yourself on the Back: The Exercise Nobody Does Enough"
   },
   {
-   "order": 23,
+   "order": 24,
    "number": "4.4",
    "stop": "Stop 4 — Arms",
    "title": "T-Time Tonight: Success, Failure, and Staying Gratefully Cheesy"
   },
   {
-   "order": 24,
+   "order": 25,
    "number": "4.5",
    "stop": "Stop 4 — Arms",
    "title": "Thumbs Up, Pinky Out: The Body-Language Tics You Don't Notice"
   },
   {
-   "order": 25,
+   "order": 26,
    "number": "4.6",
    "stop": "Stop 4 — Arms",
    "title": "Speed-Reading Your Own Life (and a Hard Look at a Broken System)"
   },
   {
-   "order": 26,
+   "order": 27,
    "number": "5.1",
    "stop": "Stop 5 — Belly",
    "title": "Am I Yellow-Bellied? Facing Fear from the Gut Up"
   },
   {
-   "order": 27,
+   "order": 28,
    "number": "5.2",
    "stop": "Stop 5 — Belly",
    "title": "11 Laughs a Day and a Little Capsaicin: My Weirdest Habits Explained"
   },
   {
-   "order": 28,
+   "order": 29,
    "number": "5.3",
    "stop": "Stop 5 — Belly",
    "title": "The Food Diary That Changed How I Read My Own Body"
   },
   {
-   "order": 29,
+   "order": 30,
    "number": "5.4",
    "stop": "Stop 5 — Belly",
    "title": "The Daily Pooper: Nobody Talks About This, but We Should"
   },
   {
-   "order": 30,
+   "order": 31,
    "number": "5.5",
    "stop": "Stop 5 — Belly",
    "title": "Revisiting the Bully: Breath Control as the Last Word"
   },
   {
-   "order": 31,
+   "order": 32,
    "number": "6.1",
    "stop": "Stop 6 — Hips",
    "title": "Is It All in the Hips? The Shortest Chapter, the Biggest Idea"
   },
   {
-   "order": 32,
+   "order": 33,
    "number": "6.2",
    "stop": "Stop 6 — Hips",
    "title": "Kegels, Hip Isolation, and Learning to \"Hula\" Your Way Through Life"
   },
   {
-   "order": 33,
+   "order": 34,
    "number": "6.3",
    "stop": "Stop 6 — Hips",
    "title": "Dancing Backward: Heyoka Dressing and Why I Do It on Purpose"
   },
   {
-   "order": 34,
+   "order": 35,
    "number": "7.1",
    "stop": "Stop 7 — Legs & Stride",
    "title": "Can I Shake a Leg? Getting Guts When Decisions Won't Grow on Trees"
   },
   {
-   "order": 35,
+   "order": 36,
    "number": "7.2",
    "stop": "Stop 7 — Legs & Stride",
    "title": "Eat the Frog: The One Exercise Everyone Skips"
   },
   {
-   "order": 36,
+   "order": 37,
    "number": "7.3",
    "stop": "Stop 7 — Legs & Stride",
    "title": "Taking It All in Stride: Persistence, Coolidge, and the Long Game"
   },
   {
-   "order": 37,
+   "order": 38,
    "number": "8.1",
    "stop": "Summit — Toes",
    "title": "Will I Tiptoe, Toe the Line, or Go Toe-to-Toe? Choosing Your Shadow Fight"
   },
   {
-   "order": 38,
+   "order": 39,
    "number": "8.2",
    "stop": "Summit — Toes",
    "title": "The Overall Walk: What Your Posture Already Told Everyone About You"
   },
   {
-   "order": 39,
+   "order": 40,
    "number": "8.3",
    "stop": "Summit — Toes",
    "title": "Demoralization, Destabilization, Crisis, Normalization: The Real Timeline of Change"
   },
   {
-   "order": 40,
+   "order": 41,
    "number": "8.4",
    "stop": "Summit — Toes",
    "title": "Your 9-Step Swagger Action Plan (Series Finale)"
