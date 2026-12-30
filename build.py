@@ -161,7 +161,7 @@ def build_map(posts):
     for stop in STOPS:
         items = ""
         for t in [t for t in data["posts"] if t["stop"] == stop]:
-            k = t["order"]
+            k = t["order"] + data.get("slots_behind", 0)  # publishing slots skipped so far
             when = start + timedelta(days=7 * ((k - 1) // 2) + (0 if k % 2 else 2))
             p = live.get(t["number"])
             if p:
@@ -178,7 +178,7 @@ def build_map(posts):
     total = len(data["posts"])
     body = f"""<section class="hero">
 <p class="kicker">The Swagger Trail map · head to toe</p>
-<h1>Nine stops. Forty posts. One walk.</h1>
+<h1>Nine stops. Forty-one posts. One walk.</h1>
 <p class="lede">Start at your head, end at your toes. A new stop opens every Tuesday and Thursday.</p>
 <p class="latest">{done} of {total} posts walked so far.</p>
 <div class="progress" role="img" aria-label="{done} of {total} posts published"><span style="width:{100 * done / total:.1f}%"></span></div>
@@ -187,7 +187,7 @@ def build_map(posts):
 <p class="back"><a href="{url()}">Back to the trail home</a></p>"""
     d = OUT / "map"; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page(f"The Trail Map · {CFG['title']}",
-        body, "The whole Swagger Trail, head to toe: nine stops, forty posts from American Swagger, two a week.",
+        body, "The whole Swagger Trail, head to toe: nine stops, forty-one posts from American Swagger, two a week.",
         abs_url("map/")), encoding="utf-8")
 
 
